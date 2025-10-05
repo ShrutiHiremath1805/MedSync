@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - MedSync</title>
+    <link rel="stylesheet" href="/static/ReadmorePage.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <img src="/static/MedSync.png" alt="MedSync Logo" class="logo">
+            <a href="{% url 'home' %}" class="nav-link">Home</a> |
+            <a href="{% url 'data' %}" class="nav-link">Data</a> |
+            <a href="{% url 'readmore' %}" class="nav-link">About</a> |
+            <a href="{% url 'terms' %}" class="nav-link">Terms & Conditions</a> |
+            <a href="{% url 'contact' %}" class="nav-link">Contact Us</a> |
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <section class="hero">
+        <h1>About the website</h1>
+        <p>Patient matching is a crucial component of maintaining accurate and reliable health information records. In modern healthcare systems, patient data is often distributed across multiple hospitals, clinics, and electronic health record (EHR) systems. When a patient visits different healthcare facilities, their medical history, prescriptions, and test results should be easily accessible and up to date. Without proper patient matching, errors such as duplicate records, mismatched data, or missing medical history can occur, leading to potential misdiagnoses and improper treatment. Ensuring that each patient’s records are correctly linked across different systems improves the quality of care, reduces administrative burdens, and enhances overall healthcare efficiency.</p>
+        <p>One of the most critical aspects of patient matching is during the transfer of data between hospitals. When a patient moves from one hospital to another, whether for specialized treatment, emergency care, or a second opinion, their medical records need to be accurately transferred. If patient matching is not handled correctly, discrepancies can arise, leading to confusion, repeated tests, and even medical errors. By implementing a robust patient matching system, healthcare providers can ensure that common patient data is updated with the most recent values while new patient entries are seamlessly integrated. This process also plays a key role in eliminating duplicate records, maintaining a clean and well-organized database that can be relied upon for accurate decision-making.</p>
+        <p>The primary focus of this project is to create a perfect database of patient data through effective patient matching. By integrating advanced algorithms and data validation techniques, the system ensures that redundant or outdated information is removed, and only the most current and relevant data is retained. This significantly improves the integrity of healthcare records, allowing hospitals to operate more efficiently and provide better patient care. The project is being led by Shruti Hiremath, who is currently pursuing a master’s in Bioinformatics and Data Science at Arizona State University. Her expertise in data management and healthcare informatics is instrumental in developing a system that enhances patient record accuracy, ensures seamless data transfers, and ultimately improves healthcare outcomes.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 MedSync - Patient Data Matching</p>
+    </footer>
+
+</body>
+</html>

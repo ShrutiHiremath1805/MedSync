@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>View Table - MedSync</title>
+    <link rel="stylesheet" href="/static/Data.css">
+    <style>
+        body {
+            background: url('/static/Background.png') repeat center center/cover;
+            color: white;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            padding: 20px;
+        }
+        table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.1);
+        }
+        th, td {
+            padding: 12px 16px;
+            border: 1px solid #fff;
+            color: white;
+        }
+        th {
+            background-color: rgba(0, 123, 255, 0.7);
+        }
+        tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        .error, .title {
+            margin-top: 30px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        a {
+            color: #00ffff;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <img src="/static/MedSync.png" alt="MedSync Logo" class="logo">
+        <a href="{% url 'home' %}">Home</a> |
+        <a href="{% url 'data' %}">Data</a> |
+        <a href="{% url 'readmore' %}">About</a> |
+        <a href="{% url 'terms' %}">Terms</a> |
+        <a href="{% url 'contact' %}">Contact</a> |
+        <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+    </nav>
+
+    {% if error %}
+        <p class="error">{{ error }}</p>
+    {% elif table_data %}
+        <h2 class="title">Viewing: {{ view_table }}</h2>
+        <table>
+            <thead>
+                <tr>
+                    {% for col in column_names %}
+                        <th>{{ col }}</th>
+                    {% endfor %}
+                </tr>
+            </thead>
+            <tbody>
+                {% for row in table_data %}
+                    <tr>
+                        {% for cell in row %}
+                            <td>{{ cell }}</td>
+                        {% endfor %}
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="title">No table data found.</p>
+    {% endif %}
+
+</body>
+</html>

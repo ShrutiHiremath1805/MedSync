@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - MedSync</title>
+    <link rel="stylesheet" href="/static/Data.css">
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            background: url('/static/Background.png') repeat center center/cover;
+            color: white;
+        }
+
+        .container {
+            display: flex;
+            width: 80%;
+            max-width: 1200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        .section {
+            flex: 1;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .divider {
+            width: 2px;
+            background: white;
+        }
+
+        .input-box {
+            margin: 15px 0;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        input {
+            padding: 10px;
+            width: 80%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav class="navbar">
+            <img src="/static/MedSync.png" alt="MedSync Logo" class="logo">
+            <a href="{% url 'home' %}" class="nav-link">Home</a> |
+            <a href="{% url 'data' %}" class="nav-link">Data</a> |
+            <a href="{% url 'readmore' %}" class="nav-link">About</a> |
+            <a href="{% url 'terms' %}" class="nav-link">Terms & Conditions</a> |
+            <a href="{% url 'contact' %}" class="nav-link">Contact Us</a> |
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </nav>
+    </header>
+
+    <div class="container">
+        <!-- Left Section - Data Upload -->
+        <div class="section">
+            <h2>Upload Data</h2>
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+                {% if message %}
+                    <p style="color: lime;">{{ message }}</p>
+                {% endif %}
+                {% if error %}
+                    <p style="color: red;">{{ error }}</p>
+                {% endif %}
+                <!-- New Table Input -->
+                <div class="input-box">
+                    <label for="new-table">Are you new here? Enter the table name you want to add:</label>
+                    <input type="text" id="new-table" name="new_table" placeholder="Enter new table name">
+                </div>
+    
+                <!-- File Upload for New Table -->
+                <div class="input-box">
+                    <label for="new-file">Upload data for the new table (CSV only):</label>
+                    <input type="file" id="new-file" name="new_csv" accept=".csv">
+                    <p class="file-info">Only CSV files are supported.</p>
+                </div>
+    
+                <p><b>or</b></p>
+    
+                <!-- Existing Table Input -->
+                <div class="input-box">
+                    <label for="existing-table">Did you already create a table? Enter your table name:</label>
+                    <input type="text" id="existing-table" name="existing_table" placeholder="Enter existing table name">
+                </div>
+    
+                <!-- File Upload for Existing Table -->
+                <div class="input-box">
+                    <label for="existing-file">Upload data for the existing table (CSV only):</label>
+                    <input type="file" id="existing-file" name="existing_csv" accept=".csv">
+                    <p class="file-info">Only CSV files are supported.</p>
+                </div>
+    
+                <!-- Submit Button -->
+                <button type="submit">Upload Data</button>
+            </form>
+        </div>
+    
+        <!-- Divider -->
+        <div class="divider"></div>
+    
+        <!-- Right Section - Data Viewing -->
+        <div class="section">
+            <h2>View Data</h2>
+            <form action="{% url 'viewtable' %}" method="POST">
+                {% csrf_token %}
+                {% if error1 %}
+                    <p style="color: red;">{{ error1 }}</p>
+                {% endif %}
+                <div class="input-box"> 
+                    <label for="view-table">Enter table name to view:</label> 
+                    <input type="text" id="view-table" name="view_table" placeholder="Enter table name"> 
+                </div> 
+                <button type="submit">View Data</button> 
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 MedSync - Patient Data Matching</p>
+    </footer>
+</body>
+</html>

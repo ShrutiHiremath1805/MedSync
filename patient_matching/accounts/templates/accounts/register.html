@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - MedSync</title>
+    <link rel="stylesheet" href="/static/RegisterPage.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <img src="/static/MedSync.png" alt="MedSync Logo" class="logo">
+            <a href="{% url 'login' %}" class="nav-link">Login</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero">
+            <h1>Hospital Registration</h1>
+            <p>Want to register? Register your hospital by filling out the form below.</p>
+        </section>
+
+        <!-- Hospital Registration Form -->
+<section class="register-form">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="form-group">
+            <label for="HospitalName">Hospital Name</label>
+            <input type="text" id="HospitalName" name="HospitalName" required placeholder="Enter hospital name">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Hospital Email Address</label>
+            <input type="email" id="email" name="email" required placeholder="Enter hospital email">
+        </div>
+
+        <div class="form-group">
+            <label for="address">Hospital Address</label>
+            <input type="text" id="address" name="address" required placeholder="Enter hospital address">
+        </div>
+
+        <div class="form-group">
+            <label for="license_number">Hospital License Number</label>
+            <input type="text" id="license_number" name="license_number" required placeholder="Enter license number">
+        </div>
+
+        <div class="form-group">
+            <label for="hospital_type">Hospital Type</label>
+            <select id="hospital_type" name="hospital_type" required>
+                <option value="" disabled selected>Select hospital type</option>
+                <option value="Private">Private</option>
+                <option value="Government">Government</option>
+                <option value="Multi-specialty">Multi-specialty</option>
+                <option value="Clinic">Clinic</option>
+                <option value="Other">Other</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="num_beds">Number of Beds</label>
+            <input type="number" id="num_beds" name="num_beds" required placeholder="Enter number of beds">
+        </div>
+
+        <div class="form-group">
+            <label>Medical Services Offered</label><br>
+            <input type="checkbox" name="services" value="Cardiology"> Cardiology
+            <input type="checkbox" name="services" value="Neurology"> Neurology
+            <input type="checkbox" name="services" value="Orthopedics"> Orthopedics
+            <input type="checkbox" name="services" value="Pediatrics"> Pediatrics
+            <input type="checkbox" name="services" value="General Surgery"> General Surgery
+        </div>
+
+        <div class="form-group">
+            <label for="website">Hospital Website (Optional)</label>
+            <input type="url" id="website" name="website" placeholder="Enter website URL">
+        </div>
+
+        <div class="form-group">
+            <label for="supervisor_name">Supervisor Name</label>
+            <input type="text" id="supervisor_name" name="supervisor_name" required placeholder="Enter supervisor name">
+        </div>
+
+        <div class="form-group">
+            <label for="supervisor_phone">Supervisor Mobile Number</label>
+            <input type="tel" id="supervisor_phone" name="supervisor_phone" required placeholder="Enter mobile number">
+        </div>
+
+        <div class="form-group">
+            <label for="emergency_contact">Emergency Contact Number</label>
+            <input type="tel" id="emergency_contact" name="emergency_contact" required placeholder="Enter emergency number">
+        </div>
+
+        <div class="form-group">
+            <label for="hospital_license">Upload Hospital License</label>
+            <input type="file" id="hospital_license" name="hospital_license" required>
+        </div>
+
+        <div class="form-group">
+            <label for="User Name">Username</label>
+            <input type="text" id="username" name="username" required placeholder="Enter user name">
+        </div>
+
+        <div class="form-group">
+            <label for="password">Create Password</label>
+            <input type="password" id="password" name="password" required placeholder="Enter password">
+        </div>
+
+        <div class="form-group">
+            <label for="confirm_password">Confirm Password</label>
+            <input type="password" id="confirm_password" name="confirm_password" required placeholder="Confirm password">
+        </div>
+
+        <button type="submit" class="submit-btn">Register Hospital</button>
+    </form>
+</section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 MedSync - Patient Data Matching</p>
+    </footer>
+
+</body>
+</html>

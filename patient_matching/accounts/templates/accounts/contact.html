@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - MedSync</title>
+    <link rel="stylesheet" href="/static/ContactPage.css">
+</head>
+<body>
+
+    <!-- Top Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <img src="/static/MedSync.png" alt="MedSync Logo" class="logo">
+            <a href="{% url 'home' %}" class="nav-link">Home</a> |
+            <a href="{% url 'data' %}" class="nav-link">Data</a> |
+            <a href="{% url 'readmore' %}" class="nav-link">About</a> |
+            <a href="{% url 'terms' %}" class="nav-link">Terms & Conditions</a> |
+            <a href="{% url 'contact' %}" class="nav-link">Contact Us</a> |
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <section class="hero">
+            <h1>Contact Us</h1>
+            <p>Have questions? Reach out to us by filling out the form below.</p>
+        </section>
+
+        <!-- Contact Form -->
+        <section class="contact-form">
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" required placeholder="Enter your email">
+                </div>
+
+                <div class="form-group">
+                    <label for="subject">Subject</label>
+                    <input type="text" id="subject" name="subject" required placeholder="Enter the subject">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="Enter your message"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 MedSync - Patient Data Matching</p>
+    </footer>
+
+</body>
+</html>

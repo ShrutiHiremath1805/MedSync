@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MedSync Connect - Login</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <script>
+        window.onload = function() {
+        document.getElementById('username').value = '';
+        document.getElementById('password').value = '';
+        };
+        function switchTab(role) {
+            document.querySelectorAll('.tab').forEach(btn => btn.classList.remove('active'));
+            if (role === 'admin') {
+                document.querySelectorAll('.tab')[0].classList.add('active');
+                document.getElementById('register-link').style.display = 'none';
+            } else {
+                document.querySelectorAll('.tab')[1].classList.add('active');
+                document.getElementById('register-link').style.display = 'block';
+            }
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <!-- Left Side Content -->
+        <div class="info-box">
+            <h1><b>MedSync Connect</b></h1>
+            <h2><i>Seamless Patient Data Matching</i></h2>
+            <p>
+                Accurate patient matching is essential in healthcare to prevent errors, 
+                enhance treatment efficiency, and ensure the right medical records 
+                are linked to the right individuals. Join us in improving healthcare data integrity.
+            </p>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="login-box">
+            <div class="tab-buttons">
+                <button class="tab" onclick="switchTab('admin')">Admin</button>
+                <button class="tab active" onclick="switchTab('hospital')">Business</button>
+            </div>
+            <form method="POST" autocomplete="off">
+                {% csrf_token %}
+                {% if error %}
+                    <p style="color: red;">{{ error }}</p>
+                {% endif %}
+                <input type="text" id="username" name="username" placeholder="Enter Username" required>
+                <input type="password" id="password" name="password" placeholder="Enter Password" required>
+                <button type="submit" class="submit-btn">Submit</button>
+            
+                <p id="register-link" style="text-align: center; margin-top: 10px;">
+                    Want To Register? <a href="{% url 'register' %}">Click Here</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</body>
+</html>

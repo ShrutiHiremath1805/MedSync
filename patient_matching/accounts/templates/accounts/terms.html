@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - MedSync</title>
+    <link rel="stylesheet" href="/static/TermsPage.css">
+</head>
+<body>
+    
+    <!-- Top Navigation Bar -->
+    <header>
+        <nav class="navbar">
+            <img src="/static/MedSync.png" alt="MedSync Logo" class="logo">
+            <a href="{% url 'home' %}" class="nav-link">Home</a> |
+            <a href="{% url 'data' %}" class="nav-link">Data</a> |
+            <a href="{% url 'readmore' %}" class="nav-link">About</a> |
+            <a href="{% url 'terms' %}" class="nav-link">Terms & Conditions</a> |
+            <a href="{% url 'contact' %}" class="nav-link">Contact Us</a> |
+            <a href="{% url 'logout' %}" class="logout-btn">Logout</a>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <section class="hero">
+        <h1>Terms and Conditions</h1>
+        <p>Welcome to MedSync, a cutting-edge platform designed to streamline patient matching for healthcare providers. By accessing or using MedSync, new hospitals and healthcare institutions acknowledge and agree to the following terms and conditions. MedSync is committed to ensuring a secure and efficient system for patient data management and matching. Hospitals wishing to join MedSync must accept these terms, confirming their compliance with all applicable data protection laws, regulations, and industry best practices. By registering, hospitals agree to provide accurate and up-to-date patient information solely for medical purposes. MedSync employs robust security measures to safeguard all transmitted and stored data, ensuring that patient information remains confidential and protected from unauthorized access. However, while MedSync takes extensive precautions to maintain a secure environment, participating hospitals are also responsible for implementing their own security protocols to prevent data breaches or misuse. The platform is designed to facilitate seamless and accurate patient matching, improving healthcare outcomes and reducing administrative inefficiencies. By using MedSync, hospitals acknowledge that all interactions with the platform must align with ethical medical practices and that any misuse, unauthorized access, or breach of these terms may result in termination of access and potential legal action. MedSync reserves the right to modify these terms at any time, and continued use of the platform after any updates constitutes acceptance of the revised terms. If a hospital disagrees with any of the provisions outlined, they must discontinue use immediately. By proceeding with registration and using MedSync’s services, hospitals confirm their acceptance of these terms and conditions and acknowledge that MedSync provides a safe and reliable environment for receiving and managing sensitive patient data.</p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2025 MedSync - Patient Data Matching</p>
+    </footer>
+</body>
+</html>
